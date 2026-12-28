@@ -1,0 +1,16 @@
+name: release v4
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  rel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: create v4
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v4 "words-v4.apk" --title "v4" --notes "نسخة جديدة."
